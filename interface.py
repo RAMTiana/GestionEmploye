@@ -52,6 +52,8 @@ def lancer_interface():
     # ============================
 
     def ajouter():
+        # s'assurer que le champ matricule est modifiable pour un ajout
+        matricule_entry.config(state='normal', bg='white')
         if verifier_champs():
             try:
                 ajouter_employe(
@@ -86,6 +88,8 @@ def lancer_interface():
         afficher()
 
     def nettoyer():
+        # réactiver et remettre l'apparence normale du champ matricule
+        matricule_entry.config(state='normal', bg='white')
         matricule_entry.delete(0, END)
         nom_entry.delete(0, END)
         salaire_entry.delete(0, END)
@@ -124,8 +128,11 @@ def lancer_interface():
         selected = tree.focus()
         values = tree.item(selected, 'values')
         if values:
+            # activer temporairement pour remplir puis désactiver pour empêcher modification
+            matricule_entry.config(state='normal')
             matricule_entry.delete(0, END)
             matricule_entry.insert(0, values[0])
+            matricule_entry.config(state='disabled', disabledbackground='#e9e9e9')
             nom_entry.delete(0, END)
             nom_entry.insert(0, values[1])
             salaire_entry.delete(0, END)
@@ -141,10 +148,10 @@ def lancer_interface():
     frame_audit.pack(pady=10, fill=BOTH, expand=True)
 
     audit_tree = ttk.Treeview(frame_audit,
-                              columns=("Type", "Date", "Matricule", "Nom", "Ancien", "Nouveau"),
+                              columns=("Type", "Date", "Matricule", "Nom", "Ancien Salaire", "Nouveau Salaire"),
                               show="headings")
 
-    for col in ("Type", "Date", "Matricule", "Nom", "Ancien", "Nouveau"):
+    for col in ("Type", "Date", "Matricule", "Nom", "Ancien Salaire", "Nouveau Salaire"):
         audit_tree.heading(col, text=col)
 
     audit_tree.pack(fill=BOTH, expand=True)
