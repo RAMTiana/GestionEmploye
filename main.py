@@ -1,31 +1,12 @@
-import sqlite3
+from database import create_tables
+from triggers import create_triggers
+from interface import lancer_interface
 
-# Connexion base de données
-conn = sqlite3.connect("gestion_employe.db")
-cursor = conn.cursor()
+# Création base et tables
+create_tables()
 
-# Création table employe
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS employe(
-    matricule TEXT PRIMARY KEY,
-    nom TEXT,
-    salaire REAL
-)
-""")
+# Création triggers
+create_triggers()
 
-# Création table audit
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS audit_employe(
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    type_action TEXT,
-    date_action TEXT,
-    matricule TEXT,
-    nom TEXT,
-    salaire_ancien REAL,
-    salaire_nouv REAL,
-    user TEXT
-)
-""")
-
-conn.commit()
-print("Base de données créée avec succès")
+# Lancer application
+lancer_interface()
