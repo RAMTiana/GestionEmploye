@@ -1,2 +1,3 @@
-gestion_employe.db
 __pycache__/
+gestion_employe.db
+*.pyc
